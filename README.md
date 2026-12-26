@@ -51,6 +51,26 @@ moduleGraphAssert {
 }
 ```
 
+#### Kotlin DSL
+
+In `build.gradle.kts`, apply the plugin in the `plugins` block so Gradle generates the
+`moduleGraphAssert` accessor. The dependency rules take arrays of strings, while
+`configurations` takes a set.
+
+```kotlin
+plugins {
+  id("com.jraska.module.graph.assertion") version "2.9.1"
+}
+
+moduleGraphAssert {
+  maxHeight = 4
+  allowed = arrayOf(":.* -> :core", ":feature.* -> :lib.*")
+  restricted = arrayOf(":feature-[a-z]* -X> :forbidden-to-depend-on")
+  configurations = setOf("api", "implementation")
+  assertOnAnyBuild = false
+}
+```
+
 #### Kotlin Multiplatform (KMP)
 ```groovy
   configurations += setOf("commonMainImplementation", "commonMainApi") // different sourceSets defaults
