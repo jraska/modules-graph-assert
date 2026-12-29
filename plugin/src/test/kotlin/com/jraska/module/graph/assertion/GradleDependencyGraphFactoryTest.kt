@@ -63,6 +63,17 @@ class GradleDependencyGraphFactoryTest {
   }
 
   @Test
+  fun keepsModulesWithProjectInTheirNameDistinct() {
+    val projectLib = createProject("projectlib")
+    appProject.dependencies.add("api", projectLib)
+
+    val graph = GradleDependencyGraphFactory.create(appProject, Api.API_IMPLEMENTATION_CONFIGURATIONS)
+
+    assert(":app" to ":lib" in graph.dependencyPairs())
+    assert(":app" to ":projectlib" in graph.dependencyPairs())
+  }
+
+  @Test
   fun generatesWithTestImplementatinoGraph() {
     val dependencyGraph = GradleDependencyGraphFactory.create(appProject, setOf("implementation", "testImplementation"))
 
