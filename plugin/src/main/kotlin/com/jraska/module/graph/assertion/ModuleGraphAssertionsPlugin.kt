@@ -160,7 +160,7 @@ private fun Project.moduleNameForHeightAssert(): String? {
 }
 
 fun Project.moduleDisplayName(): String {
-  return displayName.replace("project", "")
+  return displayName.replaceFirst("project", "")
     .replace("'", "")
     .trim()
 }
